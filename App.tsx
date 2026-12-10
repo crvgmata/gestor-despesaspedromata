@@ -5,13 +5,20 @@ import HomeScreen from './src/features/home/HomeScreen';
 import PerfilScreen from './src/features/perfil/PerfilScreen';
 import DespesasScreen from './src/features/despesas/DespesasScreen';
 import DetalheDespesaScreen from './src/features/despesas/DetalheDespesaScreen';
+import { cores } from './src/theme/theme';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function App() {
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName="Home">
+      <Stack.Navigator
+        initialRouteName="Home"
+        screenOptions={{
+          headerStyle: { backgroundColor: cores.vermelho },
+          headerTintColor: cores.branco,
+        }}
+      >
         <Stack.Screen
           name="Home"
           component={HomeScreen}
@@ -20,7 +27,7 @@ export default function App() {
         <Stack.Screen
           name="Perfil"
           component={PerfilScreen}
-          options={{ title: 'O teu perfil' }}
+          options={{ title: 'Perfil' }}
         />
         <Stack.Screen
           name="Despesas"
@@ -30,7 +37,7 @@ export default function App() {
         <Stack.Screen
           name="Detalhe"
           component={DetalheDespesaScreen}
-          options={{ title: 'Detalhe da despesa' }}
+          options={{ title: 'Detalhe' }}
         />
       </Stack.Navigator>
     </NavigationContainer>

@@ -1,45 +1,32 @@
 ﻿import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import type { Despesa } from './types';
 import { cores, espaco } from '../../theme/theme';
 
-type DespesaItemProps = {
+type Props = {
   despesa: Despesa;
-  onTogglePaga: (id: string) => void;
-  onEliminar: (id: string) => void;
-  onAbrirDetalhe: (despesa: Despesa) => void;
+  onMarcar: (id: string) => void;
+  onApagar: (id: string) => void;
+  onAbrir: (despesa: Despesa) => void;
 };
 
-export default function DespesaItem({
-  despesa,
-  onTogglePaga,
-  onEliminar,
-  onAbrirDetalhe,
-}: DespesaItemProps) {
+export default function DespesaItem({ despesa, onMarcar, onApagar, onAbrir }: Props) {
   return (
     <View style={styles.item}>
-      <TouchableOpacity onPress={() => onTogglePaga(despesa.id)}>
-        <Ionicons
-          name={despesa.paga ? 'checkbox-outline' : 'square-outline'}
-          size={24}
-          color={cores.primaria}
-        />
+      <TouchableOpacity style={styles.check} onPress={() => onMarcar(despesa.id)}>
+        <Text style={styles.checkTexto}>{despesa.paga ? 'OK' : ''}</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity
-        style={styles.info}
-        onPress={() => onAbrirDetalhe(despesa)}
-      >
-        <Text style={[styles.descricao, despesa.paga ? styles.paga : null]}>
+      <TouchableOpacity style={styles.info} onPress={() => onAbrir(despesa)}>
+        <Text style={despesa.paga ? styles.nomeRiscado : styles.nome}>
           {despesa.descricao}
         </Text>
-        <Text style={styles.subtexto}>
-          {despesa.categoria} · {despesa.valor.toFixed(2)} €
+        <Text style={styles.detalhe}>
+          {despesa.categoria} - {despesa.valor.toFixed(2)} € - {despesa.data}
         </Text>
       </TouchableOpacity>
 
-      <TouchableOpacity onPress={() => onEliminar(despesa.id)}>
-        <Ionicons name="trash-outline" size={22} color={cores.perigo} />
+      <TouchableOpacity style={styles.botaoApagar} onPress={() => onApagar(despesa.id)}>
+        <Text style={styles.apagarTexto}>X</Text>
       </TouchableOpacity>
     </View>
   );
@@ -50,25 +37,32 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: espaco.pequeno,
-    backgroundColor: cores.cartao,
+    borderWidth: 1,
+    borderColor: cores.vermelho,
     padding: espaco.medio,
-    borderRadius: 8,
+    borderRadius: 6,
   },
-  info: {
-    flex: 1,
-    gap: 2,
+  check: {
+    width: 30,
+    height: 30,
+    borderWidth: 1,
+    borderColor: cores.vermelho,
+    borderRadius: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  descricao: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: cores.texto,
+  checkTexto: { color: cores.vermelho, fontWeight: 'bold', fontSize: 12 },
+  info: { flex: 1 },
+  nome: { fontSize: 16, fontWeight: 'bold', color: cores.preto },
+  nomeRiscado: { fontSize: 16, fontWeight: 'bold', color: cores.preto, textDecorationLine: 'line-through' },
+  detalhe: { fontSize: 13, color: cores.vermelho },
+  botaoApagar: {
+    backgroundColor: cores.vermelho,
+    width: 30,
+    height: 30,
+    borderRadius: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  paga: {
-    textDecorationLine: 'line-through',
-    color: cores.secundario,
-  },
-  subtexto: {
-    fontSize: 13,
-    color: cores.secundario,
-  },
+  apagarTexto: { color: cores.branco, fontWeight: 'bold' },
 });

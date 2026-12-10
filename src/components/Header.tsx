@@ -1,14 +1,14 @@
 ﻿import { View, Text, StyleSheet } from 'react-native';
 import { cores, espaco } from '../theme/theme';
 
-type HeaderProps = {
+type Props = {
   titulo: string;
   subtitulo?: string;
 };
 
-export default function Header({ titulo, subtitulo }: HeaderProps) {
+export default function Header({ titulo, subtitulo }: Props) {
   return (
-    <View style={styles.container}>
+    <View style={styles.box}>
       <Text style={styles.titulo}>{titulo}</Text>
       {subtitulo ? <Text style={styles.subtitulo}>{subtitulo}</Text> : null}
     </View>
@@ -16,17 +16,17 @@ export default function Header({ titulo, subtitulo }: HeaderProps) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    gap: 4,
+  box: {
     marginBottom: espaco.pequeno,
   },
   titulo: {
-    fontSize: 26,
+    fontSize: 24,
     fontWeight: 'bold',
-    color: cores.texto,
+    color: cores.vermelho,
   },
   subtitulo: {
     fontSize: 15,
-    color: cores.secundario,
+    color: cores.preto,
+    marginTop: 4,
   },
 });

@@ -1,65 +1,48 @@
 ﻿import { TouchableOpacity, Text, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { cores, espaco } from '../theme/theme';
+import { cores } from '../theme/theme';
 
-type AppButtonProps = {
-  titulo?: string;
+type Props = {
+  titulo: string;
   onPress: () => void;
-  icone?: keyof typeof Ionicons.glyphMap;
-  variante?: 'primario' | 'secundario';
+  branco?: boolean;
 };
 
-export default function AppButton({
-  titulo,
-  onPress,
-  icone,
-  variante = 'primario',
-}: AppButtonProps) {
-  const eSecundario = variante === 'secundario';
-
+export default function AppButton({ titulo, onPress, branco }: Props) {
   return (
     <TouchableOpacity
-      style={[styles.botao, eSecundario ? styles.secundario : null]}
-      activeOpacity={0.7}
+      style={branco ? styles.botaoBranco : styles.botao}
       onPress={onPress}
     >
-      {icone ? (
-        <Ionicons
-          name={icone}
-          size={18}
-          color={eSecundario ? cores.primaria : cores.fundo}
-        />
-      ) : null}
-      {titulo ? (
-        <Text style={[styles.texto, eSecundario ? styles.textoSecundario : null]}>
-          {titulo}
-        </Text>
-      ) : null}
+      <Text style={branco ? styles.textoVermelho : styles.textoBranco}>
+        {titulo}
+      </Text>
     </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
   botao: {
-    flexDirection: 'row',
+    backgroundColor: cores.vermelho,
+    padding: 12,
+    borderRadius: 6,
     alignItems: 'center',
-    justifyContent: 'center',
-    gap: espaco.pequeno,
-    padding: 14,
-    borderRadius: 8,
-    backgroundColor: cores.primaria,
   },
-  secundario: {
-    backgroundColor: cores.fundo,
+  botaoBranco: {
+    backgroundColor: cores.branco,
     borderWidth: 1,
-    borderColor: cores.primaria,
+    borderColor: cores.vermelho,
+    padding: 12,
+    borderRadius: 6,
+    alignItems: 'center',
   },
-  texto: {
-    color: cores.fundo,
-    fontWeight: 'bold',
+  textoBranco: {
+    color: cores.branco,
     fontSize: 16,
+    fontWeight: 'bold',
   },
-  textoSecundario: {
-    color: cores.primaria,
+  textoVermelho: {
+    color: cores.vermelho,
+    fontSize: 16,
+    fontWeight: 'bold',
   },
 });

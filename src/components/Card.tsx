@@ -1,44 +1,36 @@
 ﻿import { View, Text, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import { cores, espaco } from '../theme/theme';
 
-type CardProps = {
+type Props = {
   titulo: string;
   descricao: string;
-  icone?: keyof typeof Ionicons.glyphMap;
 };
 
-export default function Card({ titulo, descricao, icone }: CardProps) {
+export default function Card({ titulo, descricao }: Props) {
   return (
-    <View style={styles.cartao}>
-      <View style={styles.cabecalho}>
-        {icone ? <Ionicons name={icone} size={20} color={cores.primaria} /> : null}
-        <Text style={styles.titulo}>{titulo}</Text>
-      </View>
-      <Text style={styles.descricao}>{descricao}</Text>
+    <View style={styles.card}>
+      <Text style={styles.titulo}>{titulo}</Text>
+      <Text style={styles.texto}>{descricao}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  cartao: {
-    backgroundColor: cores.cartao,
+  card: {
+    backgroundColor: cores.vermelho,
+    borderWidth: 1,
+    borderColor: cores.branco,
     padding: espaco.medio,
-    borderRadius: 12,
-    gap: 6,
-  },
-  cabecalho: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: espaco.pequeno,
+    borderRadius: 6,
   },
   titulo: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: cores.texto,
+    color: cores.branco,
+    marginBottom: 4,
   },
-  descricao: {
+  texto: {
     fontSize: 14,
-    color: cores.secundario,
+    color: cores.branco,
   },
 });

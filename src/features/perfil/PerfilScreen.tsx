@@ -1,11 +1,11 @@
 ﻿import { useState } from 'react';
 import {
-  KeyboardAvoidingView,
-  Platform,
+  Keyboard,
   ScrollView,
   StyleSheet,
   Text,
   TextInput,
+  TouchableWithoutFeedback,
   View,
 } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -16,31 +16,32 @@ import { cores, espaco } from '../../theme/theme';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Perfil'>;
 
-type Erros = {
-  nome?: string;
-  orcamento?: string;
-};
-
 export default function PerfilScreen({ navigation }: Props) {
   const [nome, setNome] = useState('');
   const [orcamento, setOrcamento] = useState('');
-  const [erros, setErros] = useState<Erros>({});
+  const [erroNome, setErroNome] = useState('');
+  const [erroOrcamento, setErroOrcamento] = useState('');
 
-  function avancar() {
-    const novosErros: Erros = {};
+  function continuar() {
+    let temErro = false;
     const valor = Number(orcamento.replace(',', '.'));
 
     if (nome.trim().length < 2) {
-      novosErros.nome = 'Escreve um nome com pelo menos 2 letras.';
+      setErroNome('Escreve o teu nome.');
+      temErro = true;
+    } else {
+      setErroNome('');
     }
 
     if (orcamento.trim() === '' || isNaN(valor) || valor <= 0) {
-      novosErros.orcamento = 'Indica um orçamento maior que 0.';
+      setErroOrcamento('Escreve um valor maior que 0.');
+      temErro = true;
+    } else {
+      setErroOrcamento('');
     }
 
-    setErros(novosErros);
-
-    if (Object.keys(novosErros).length === 0) {
+    if (!temErro) {
+      Keyboard.dismiss();
       navigation.navigate('Despesas', {
         nome: nome.trim(),
         orcamento: valor,
@@ -49,56 +50,56 @@ export default function PerfilScreen({ navigation }: Props) {
   }
 
   return (
-    <KeyboardAvoidingView
-      style={styles.ecra}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+    <ScrollView
+      style={styles.tela}
+      contentContainerStyle={styles.scroll}
+      keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="on-drag"
     >
-      <ScrollView
-        contentContainerStyle={styles.container}
-        keyboardShouldPersistTaps="handled"
-      >
-        <Header
-          titulo="O teu perfil"
-          subtitulo="Define o teu nome e o limite de gastos."
-        />
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+        <View style={styles.container}>
+          <Header titulo="Perfil" subtitulo="Preenche os teus dados" />
 
-        <View style={styles.campo}>
-          <Text style={styles.label}>Nome</Text>
-          <TextInput
-            style={[styles.input, erros.nome ? styles.inputErro : null]}
-            placeholder="Ex: Pedro"
-            value={nome}
-            onChangeText={setNome}
-          />
-          {erros.nome ? <Text style={styles.erro}>{erros.nome}</Text> : null}
+          <View style={styles.campo}>
+            <Text style={styles.label}>Nome</Text>
+            <TextInput
+              style={styles.input}
+              placeholder="Teu nome"
+              value={nome}
+              onChangeText={setNome}
+            />
+            {erroNome ? <Text style={styles.erro}>{erroNome}</Text> : null}
+          </View>
+
+          <View style={styles.campo}>
+            <Text style={styles.label}>Orçamento (€)</Text>
+            <TextInput
+              style={styles.input}
+              placeholder="Ex: 200"
+              keyboardType="decimal-pad"
+              value={orcamento}
+              onChangeText={setOrcamento}
+            />
+            {erroOrcamento ? <Text style={styles.erro}>{erroOrcamento}</Text> : null}
+          </View>
+
+          <AppButton titulo="Continuar" onPress={continuar} />
         </View>
-
-        <View style={styles.campo}>
-          <Text style={styles.label}>Orçamento (€)</Text>
-          <TextInput
-            style={[styles.input, erros.orcamento ? styles.inputErro : null]}
-            placeholder="Ex: 200"
-            keyboardType="decimal-pad"
-            value={orcamento}
-            onChangeText={setOrcamento}
-          />
-          {erros.orcamento ? (
-            <Text style={styles.erro}>{erros.orcamento}</Text>
-          ) : null}
-        </View>
-
-        <AppButton titulo="Ver despesas" onPress={avancar} />
-      </ScrollView>
-    </KeyboardAvoidingView>
+      </TouchableWithoutFeedback>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  ecra: {
+  tela: {
     flex: 1,
-    backgroundColor: cores.fundo,
+    backgroundColor: cores.branco,
+  },
+  scroll: {
+    flexGrow: 1,
   },
   container: {
+    flex: 1,
     padding: espaco.grande,
     gap: espaco.medio,
   },
@@ -108,21 +109,19 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 15,
     fontWeight: 'bold',
-    color: cores.texto,
+    color: cores.vermelho,
   },
   input: {
     borderWidth: 1,
-    borderColor: cores.borda,
-    borderRadius: 8,
-    padding: 12,
+    borderColor: cores.vermelho,
+    borderRadius: 6,
+    padding: 10,
     fontSize: 16,
-    color: cores.texto,
-  },
-  inputErro: {
-    borderColor: cores.perigo,
+    color: cores.preto,
+    backgroundColor: cores.branco,
   },
   erro: {
-    color: cores.perigo,
+    color: cores.vermelho,
     fontSize: 13,
   },
 });
