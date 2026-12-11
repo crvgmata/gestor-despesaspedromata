@@ -65,10 +65,25 @@ export default function DespesasScreen({ navigation, route }: Props) {
   function adicionar() {
     const numero = Number(valor.replace(',', '.'));
 
-    if (descricao.trim() === '') { setErro('Escreve uma descrição.'); return; }
-    if (isNaN(numero) || numero <= 0) { setErro('Valor tem de ser maior que 0.'); return; }
-    if (!dataValida(data)) { setErro('Data inválida. Usa DD/MM/AAAA.'); return; }
-    if (categoria === '') { setErro('Escolhe uma categoria.'); return; }
+    if (descricao.trim() === '') 
+    { setErro('Escreve uma descrição.'); 
+      return; 
+    }
+
+    if (isNaN(numero) || numero <= 0) 
+      { setErro('Valor tem de ser maior que 0.'); 
+        return; 
+      }
+    if (!dataValida(data)) 
+      {
+       setErro('Data inválida. Usa DD/MM/AAAA.');
+       return; 
+      }
+    if (categoria === '') 
+      {
+       setErro('Escolhe uma categoria.'); 
+       return; 
+      }
 
     const nova: Despesa = {
       id: String(Date.now()),
